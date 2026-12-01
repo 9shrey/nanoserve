@@ -4,6 +4,14 @@
 chunked prefill, preemption, speculative decoding, and an OpenAI-compatible streaming
 server, running Qwen2.5-0.5B on a 4 GB laptop GPU.**
 
+[![nanoserve demo video: an LLM inference engine written from scratch](docs/demo-poster.png)](docs/demo.mp4)
+
+▶ **[Watch the 97-second demo](docs/demo.mp4)** (silent, captioned): 24 live requests batched
+continuously on the GTX 1650, the throughput and GEMM-dispatch results, a speculative-decoding
+run that is 4.2x faster with identical output, and the test suite. Terminal scenes replay real
+recorded runs. Idle time is trimmed and the test run is time-lapsed, and the video says so on
+screen.
+
 No `transformers` modelling code and no vLLM at runtime (vLLM appears only as a benchmark
 baseline). The model forward pass is hand-written in PyTorch against the raw safetensors
 weights. Hugging Face is used only as the reference the tests compare against.
@@ -402,4 +410,5 @@ bench/            offline, online, speculative, correctness benchmarks + HF base
 scripts/          profiling and micro-benchmarks behind each design decision
 results/          every number in this README
 tests/            62 tests (fp32 identity vs HF, kernels, scheduler, allocator, server)
+docs/             demo video and its poster frame
 ```
